@@ -1,0 +1,7 @@
+# A project that uses the module: a zone polygon and the distance to its center.
+module: example.com/zones
+src: src
+requires:
+  github.com/tycheg/reasonr-geo: v0.1.0
+replace:
+  github.com/tycheg/reasonr-geo: ../..

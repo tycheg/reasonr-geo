@@ -1,0 +1,4 @@
+# A ReasonR module: distances, bearings and polygons on the Earth. Its
+# functions are Go code in native/, which a binary links (README).
+module: github.com/tycheg/reasonr-geo
+src: src

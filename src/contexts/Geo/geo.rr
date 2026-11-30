@@ -1,0 +1,15 @@
+# The ReasonR module Geo: distances, bearings and polygons on the Earth
+# (compiler plan 0030). The functions are Go code linked into the engine: a
+# binary that runs a model with this module imports
+# github.com/tycheg/reasonr-geo/native. A polygon is its points' latitudes
+# and longitudes, in order.
+
+native Geo
+  ## The great-circle distance between two points in kilometers
+  distanceKm(lat1 float, lon1 float, lat2 float, lon2 float) float
+  ## The initial bearing from the first point to the second, 0 to 360 degrees from north
+  bearing(lat1 float, lon1 float, lat2 float, lon2 float) float
+  ## Whether a polygon contains a point
+  contains(lats list<float>, lons list<float>, lat float, lon float) bool
+  ## The area of a polygon in square kilometers
+  areaKm2(lats list<float>, lons list<float>) float

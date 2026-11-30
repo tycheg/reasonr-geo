@@ -1,0 +1,24 @@
+# A delivery zone is a polygon; a point is in it or not.
+role admin
+
+value Check
+  inside bool
+  km float
+
+aggregate Zone
+  id uuid
+  lats list<float>
+  lons list<float>
+
+  command(admin) Draw(pointLats list<float>, pointLons list<float>)
+    drawn(pointLats: pointLats, pointLons: pointLons)
+
+  event drawn(pointLats list<float>, pointLons list<float>)
+    lats = pointLats
+    lons = pointLons
+
+  query(admin) Covers(zoneId Zone.Id, lat float, lon float) Check
+    let z = [zoneId]
+    if z == none
+      return Check(inside: false, km: 0.0)
+    return Check(inside: Geo.contains(lats: z.lats, lons: z.lons, lat: lat, lon: lon), km: Geo.distanceKm(lat1: lat, lon1: lon, lat2: 0.5, lon2: 0.5))

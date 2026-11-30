@@ -1,0 +1,8 @@
+let z1 = new Zone.Id
+
+test "A point in the zone and one outside"
+  given
+    [z1].Draw(pointLats: [0.0, 0.0, 1.0, 1.0], pointLons: [0.0, 1.0, 1.0, 0.0]).as(admin)
+  then
+    Zone.Covers(zoneId: z1, lat: 0.5, lon: 0.5).as(admin).matches(inside: true, km: 0.0)
+    Zone.Covers(zoneId: z1, lat: 2.0, lon: 0.5).as(admin).matches(inside: false)
