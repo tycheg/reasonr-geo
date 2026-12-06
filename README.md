@@ -27,7 +27,7 @@ A project requires the module in `reasonr.yaml`:
 
 ```yaml
 requires:
-  github.com/tycheg/reasonr-geo: v0.1.0
+  github.com/tycheg/reasonr-geo: v0.7.1
 ```
 
 The engine binary links the package `github.com/tycheg/reasonr-geo/native`: in a distribution's manifest it is one of its `plugins`, or `reasonr-build --host reasonrd` builds it as a binary plugin. `reasonrd` refuses to start a model whose native functions are not linked.
